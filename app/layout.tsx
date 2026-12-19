@@ -54,7 +54,7 @@ const yomogiFont = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dhanush-v.pages.dev"),
+  metadataBase: new URL("https://imdhanush-v.github.io/Dhanush-V-Portfolio/"),
   title: "Dhanush V. — Anime Portfolio · Hallway & Episodes",
   description:
     "Interactive 3D anime hallway and episode-driven portfolio of Dhanush V. — MSc Data Analytics, Applied AI Engineering, clinical platforms, and expressive web systems.",

@@ -77,6 +77,8 @@ interface ItomSceneContextValue {
   unlockAchievement: (id: string, title: string, subtitle: string) => void;
 }
 
+const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
+
 const ItomSceneContext = createContext<ItomSceneContextValue | null>(null);
 
 export function useItomScene() {
@@ -135,7 +137,11 @@ export function ItomSceneProvider({
 
   const syncRoute = useCallback((room: RoomId | null) => {
     if (typeof window === "undefined") return;
-    const nextPath = room ? ROOM_TO_ROUTE[room] : "/";
+    const nextPath = room
+      ? `${BASE_PATH}${ROOM_TO_ROUTE[room]}`
+      : BASE_PATH
+        ? `${BASE_PATH}/`
+        : "/";
     if (window.location.pathname !== nextPath) {
       window.history.pushState({ room }, "", nextPath);
     }
@@ -267,7 +273,11 @@ export function ItomSceneProvider({
 
   useEffect(() => {
     const onPop = () => {
-      const p = window.location.pathname.toLowerCase();
+      let p = window.location.pathname.toLowerCase();
+      const baseLower = BASE_PATH.toLowerCase();
+      if (baseLower && p.startsWith(baseLower)) {
+        p = p.slice(baseLower.length) || "/";
+      }
       if (p.startsWith("/episodes")) setCurrentRoom("gallery");
       else if (p.startsWith("/profile")) setCurrentRoom("about");
       else if (p.startsWith("/skills")) setCurrentRoom("studio");
