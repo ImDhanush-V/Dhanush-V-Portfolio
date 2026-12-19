@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 64" fill="none" role="img" aria-label="DV Logo">
+  <!-- Hard crimson offset manga shadow -->
+  <polygon points="10,9 116,9 108,61 2,61" fill="#D92D43"/>
+  <!-- Bold ink-black skewed stamp body -->
+  <polygon points="6,4 112,4 104,56 0,56" fill="#0D0E12" stroke="#FAF8F4" stroke-width="2.5"/>
+  <!-- Subtle crimson corner speed notch -->
+  <polygon points="94,4 112,4 109,21" fill="#D92D43"/>
+  <!-- Sharp condensed manga monogram: D -->
+  <path d="M18 14 H39 C51 14 57 20 57 30 C57 40 51 46 39 46 H18 Z M29 22 V38 H38 C43 38 46 35 46 30 C46 25 43 22 38 22 Z" fill="#FAF8F4" fill-rule="evenodd"/>
+  <!-- Sharp interlocking condensed manga monogram: V -->
+  <polygon points="56,14 68,14 75,36 83,14 95,14 81,46 69,46" fill="#FAF8F4"/>
+  <!-- Dynamic katana slash accent cutting across D/V -->
+  <polygon points="44,49 66,11 71,11 49,49" fill="#D92D43"/>
+</svg>

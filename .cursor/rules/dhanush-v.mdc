@@ -1,0 +1,22 @@
+---
+description: Dhanush V cinematic anime portfolio direction
+alwaysApply: true
+---
+
+# Dhanush V
+
+The site is this Next.js app. Extend it. Do not restart it in Vite and do not invent a new visual identity.
+
+Motion reference is https://codeofsagar.in/ : giant hands, seated character, pastel sky, oversized name, scroll that moves like a camera, white editorial pages, orbiting projects, a desk scene, a four-step process, and a dark contact ending. Never copy Sagar’s name, face, clothes, sentences, clients, or projects.
+
+The protagonist is the existing illustrated samurai: long black hair, crimson outer robe, black kimono layer, ivory inner robe, dark sash. Keep that face. Do not build a 3D model. Three.js is installed and unused; leave it unused.
+
+Real copy only, from `app/constants/`. Projects are MCQ Insight, ChefNet, SIP-Wise, and SMOG Dog. Missing links and testimonials stay labeled TODO. Do not invent quotes.
+
+Scroll uses GSAP ScrollTrigger, pinned scenes, and reverse scrub. A fade is not a camera move. Image sequences for attacks, jumps, and hand signs. Video only for loops. Canvas for cursor petals.
+
+Typography target: Bodoni Moda for giant headlines, Manrope for UI and body.
+
+Work one phase at a time (see `PROJECT_BRIEF.md`). Do not claim a scene is done without running it in the browser and scrolling both ways.
+
+Contact sheets and moodboards are references, not backgrounds. If an image is missing, add it to `ASSETS_NEEDED.md` instead of pretending it exists.

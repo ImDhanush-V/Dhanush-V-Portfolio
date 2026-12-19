@@ -1,0 +1,509 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-zen), var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-anton), var(--font-bodoni), Impact, sans-serif;
+  --font-mono: var(--font-zen), var(--font-manrope), monospace;
+}
+
+:root {
+  /* Part 2: Masculine Anime World Design Tokens */
+  --ink: #0E0F14;
+  --indigo: #1B2140;
+  --steel: #8A94A6;
+  --bone: #EDE8DF;
+  --ember: #FF6A2B;
+  --crimson: #D7263D;
+  --gold: #E8B04A;
+
+  /* Letter Room Only Romantic Tokens */
+  --plum: #2A1B3D;
+  --sakura: #F2A7BE;
+  --moon: #FFF1E6;
+
+  /* Compatibility aliases */
+  --cream: #EDE8DF;
+  --cream-soft: #EDE8DF;
+  --charcoal: #0E0F14;
+  --charcoal-elevated: #1B2140;
+  --muted-dark: #1B2140;
+  --muted-light: #8A94A6;
+  --silver-blue: #8A94A6;
+  --mist-lavender: #EDE8DF;
+  --border-stone: #8A94A6;
+  --glass-overlay: rgba(237, 232, 223, 0.08);
+
+  --background: #0E0F14;
+  --foreground: #EDE8DF;
+  --scroll-progress: 0;
+}
+
+html[data-sky="day"] {
+  --hero-sky-bg: #d9e5f5;
+  --hero-rim: rgba(142, 160, 194, 0.45);
+  --fg-lighting: brightness(1.12) saturate(1.04);
+}
+
+html[data-sky="sunset"] {
+  --hero-sky-bg: #232323;
+  --hero-rim: rgba(217, 214, 222, 0.36);
+  --fg-lighting: brightness(1.06) saturate(1.06);
+}
+
+html[data-sky="night"] {
+  --hero-sky-bg: #161820;
+  --hero-rim: rgba(142, 160, 194, 0.35);
+  --fg-lighting: brightness(0.88) saturate(0.95) contrast(1.04);
+}
+
+html {
+  background-color: var(--background);
+  scroll-behavior: auto;
+}
+
+body {
+  overscroll-behavior-y: none;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display,
+.font-editorial {
+  font-family: var(--font-anton), var(--font-bodoni), Impact, sans-serif;
+  letter-spacing: 0.015em;
+}
+.font-anton {
+  font-family: var(--font-anton), Impact, sans-serif;
+  letter-spacing: 0.02em;
+}
+.font-dela {
+  font-family: var(--font-dela), sans-serif;
+}
+.font-marker {
+  font-family: var(--font-marker), cursive;
+}
+.font-zen {
+  font-family: var(--font-zen), var(--font-manrope), sans-serif;
+}
+.font-yomogi {
+  font-family: var(--font-yomogi), cursive;
+}
+
+/* Sharp slash edges & halftone anime textures */
+.slash-edge {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+.slash-panel {
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+.halftone-dots {
+  background-image: radial-gradient(rgba(14, 15, 20, 0.22) 1.2px, transparent 1.2px);
+  background-size: 8px 8px;
+}
+.halftone-dots-light {
+  background-image: radial-gradient(rgba(237, 232, 223, 0.14) 1px, transparent 1px);
+  background-size: 9px 9px;
+}
+
+/* Architectural 4-column hairline backdrop (CodeofSagar signature grid) */
+.col-lines {
+  background-image: linear-gradient(
+    to right,
+    rgba(32, 32, 32, 0.065) 1px,
+    transparent 1px
+  );
+  background-size: 25% 100%;
+}
+
+.col-lines-dark {
+  background-image: linear-gradient(
+    to right,
+    rgba(241, 238, 231, 0.06) 1px,
+    transparent 1px
+  );
+  background-size: 25% 100%;
+}
+
+/* Kinetic double-line rollover link */
+.kinetic-link {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.25;
+}
+.kinetic-link > span {
+  display: inline-block;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kinetic-link::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kinetic-link:hover > span,
+.kinetic-link:focus-visible > span,
+.kinetic-link:hover::after,
+.kinetic-link:focus-visible::after {
+  transform: translateY(-100%);
+}
+
+/* Trending animated border-beam CTA shimmer (no shaking) */
+@keyframes borderBeamRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.beam-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.beam-cta::before {
+  content: "";
+  position: absolute;
+  inset: -120%;
+  z-index: -2;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 260deg,
+    rgba(142, 160, 194, 0.85) 310deg,
+    rgba(241, 238, 231, 0.95) 340deg,
+    transparent 360deg
+  );
+  animation: borderBeamRotate 5.5s linear infinite;
+}
+.beam-cta::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgba(32, 32, 32, 0.76);
+  backdrop-filter: blur(14px);
+}
+
+/* Marquee animation for tech strip */
+@keyframes marqueeSlide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeSlide 32s linear infinite;
+}
+.tech-marquee-wrap:hover .tech-marquee-track,
+.tech-marquee-wrap:focus-within .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Subtle GPU-safe idle animations */
+@keyframes puppetBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0) scaleY(1.012);
+  }
+}
+
+@keyframes cloakSway {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) skewX(0deg);
+  }
+  50% {
+    transform: translate3d(-4px, -2px, 0) rotate(-1.35deg) skewX(1.2deg);
+  }
+}
+
+@keyframes sakuraBranchSway {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(3px, 2px, 0) rotate(0.45deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.animate-puppet-breathe {
+  animation: puppetBreathe 4.6s ease-in-out infinite;
+}
+
+.animate-cloak-sway {
+  animation: cloakSway 5.4s ease-in-out infinite;
+  transform-origin: 85% 45%;
+}
+
+.animate-sakura-branch {
+  animation: sakuraBranchSway 7s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* Liquid Glass / Mercurial Hover Aura for Interactive Options */
+.liquid-pill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+.liquid-pill::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(
+    115px circle at var(--lx, 50%) var(--ly, 50%),
+    rgba(241, 238, 231, 0.35) 0%,
+    rgba(142, 160, 194, 0.28) 42%,
+    rgba(217, 214, 222, 0.16) 72%,
+    transparent 100%
+  );
+  transition: opacity 0.26s ease;
+  pointer-events: none;
+}
+
+.liquid-pill:hover,
+.liquid-pill:focus-visible {
+  backdrop-filter: blur(10px) saturate(140%);
+  transform: translate3d(0, -1px, 0) scale(1.025);
+}
+
+.liquid-pill:hover::before,
+.liquid-pill:focus-visible::before {
+  opacity: 1;
+}
+
+/* Reduced motion & accessibility focus ring */
+:focus-visible {
+  outline: 2px solid #FF6A2B;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-puppet-breathe,
+  .animate-cloak-sway,
+  .animate-sakura-branch,
+  .animate-float-slow,
+  .tech-marquee-track,
+  .beam-cta::before {
+    animation: none !important;
+  }
+  .kinetic-link > span,
+  .kinetic-link::after,
+  .liquid-pill,
+  .liquid-pill::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Polished Manga Paper Grain, Halftone Screentone & Color-on-Hover Utilities */
+.manga-paper-bg {
+  background-color: #faf8f4;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+.manga-panel {
+  background-color: #faf8f4;
+  border: 3px solid #0d0e12;
+  box-shadow: 6px 6px 0 #0d0e12;
+}
+
+.manga-halftone {
+  background-image: radial-gradient(rgba(13, 14, 18, 0.34) 1.2px, transparent 1.2px);
+  background-size: 6px 6px;
+}
+
+.manga-speedlines {
+  background-image: repeating-conic-gradient(
+    from 0deg,
+    rgba(13, 14, 18, 0.055) 0deg 1.4deg,
+    transparent 1.4deg 7.5deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 18%, black 68%);
+  mask-image: radial-gradient(circle, transparent 18%, black 68%);
+}
+
+.manga-sfx {
+  font-family: var(--font-dela), var(--font-marker), Impact, sans-serif;
+  color: #d92d43;
+  -webkit-text-stroke: 2px #0d0e12;
+  text-shadow: 4px 4px 0 #0d0e12;
+  letter-spacing: 0.02em;
+}
+
+.manga-media {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.manga-media > img,
+.manga-media > svg,
+.manga-media .manga-target {
+  filter: grayscale(1) contrast(1.3);
+  transition: filter 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.manga-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(13, 14, 18, 0.36) 1.15px, transparent 1.15px);
+  background-size: 6px 6px;
+  opacity: 0.55;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.manga-media:hover,
+.manga-media.is-in-view {
+  transform: scale(1.05) rotate(-1.5deg);
+  box-shadow: 10px 10px 0 #0d0e12 !important;
+}
+
+.manga-media:hover > img,
+.manga-media:hover > svg,
+.manga-media:hover .manga-target,
+.manga-media.is-in-view > img,
+.manga-media.is-in-view > svg,
+.manga-media.is-in-view .manga-target {
+  filter: grayscale(0) contrast(1);
+}
+
+.manga-media:hover::after,
+.manga-media.is-in-view::after {
+  opacity: 0;
+  transform: scale(0.75);
+}
+
+/* Vibrant full-color manga card (for Off The Screen & showcase tiles) */
+.manga-color-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.manga-color-card:hover {
+  transform: scale(1.04) rotate(-1deg);
+  box-shadow: 9px 9px 0 #d92d43 !important;
+}
+
+/* Interactive comic-to-funny-manga bio flip card */
+.comic-bio-card {
+  position: relative;
+  cursor: pointer;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.comic-bio-card:hover,
+.comic-bio-card:focus-visible,
+.comic-bio-card.is-flipped {
+  background-color: #fff6e6;
+  border-color: #d92d43;
+  transform: rotate(-0.8deg) scale(1.015);
+  box-shadow: 9px 9px 0 #0d0e12;
+}
+
+.comic-bio-card .bio-serious {
+  display: block;
+}
+.comic-bio-card .bio-funny {
+  display: none;
+}
+
+.comic-bio-card:hover .bio-serious,
+.comic-bio-card:focus-visible .bio-serious,
+.comic-bio-card.is-flipped .bio-serious {
+  display: none;
+}
+.comic-bio-card:hover .bio-funny,
+.comic-bio-card:focus-visible .bio-funny,
+.comic-bio-card.is-flipped .bio-funny {
+  display: block;
+}
+
+/* Raw cutout B&W-to-Color variant without rectangular bounding box */
+.manga-cutout img,
+.manga-cutout svg {
+  filter: grayscale(1) contrast(1.28) drop-shadow(5px 5px 0 #0d0e12);
+  transition: filter 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.manga-cutout:hover img,
+.manga-cutout:hover svg,
+.manga-cutout.is-in-view img,
+.manga-cutout.is-in-view svg {
+  filter: grayscale(0) contrast(1) drop-shadow(9px 9px 0 #0d0e12);
+  transform: scale(1.05) rotate(-1.5deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manga-media,
+  .manga-media > img,
+  .manga-media > svg,
+  .manga-media .manga-target,
+  .manga-media::after,
+  .manga-cutout img,
+  .manga-cutout svg {
+    transition: none !important;
+  }
+}
+
+/* Close button for 3D Experience portals */
+.mohit-portal-close {
+  position: fixed;
+  left: 32px;
+  top: 32px;
+  width: 48px;
+  height: 48px;
+  opacity: 0.45;
+  cursor: pointer;
+}
+.mohit-portal-close:hover {
+  opacity: 1;
+}

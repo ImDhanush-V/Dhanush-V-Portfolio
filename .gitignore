@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+.env*.local
+.DS_Store
+tsconfig.tsbuildinfo
+# Reference repos & internal scratch/docs (do not publish to GitHub)
+portfolio-itom-main/
+references/
+tools/
+docs/
+# Never commit raw Mixamo FBX/motion downloads to a public repository
+assets/mixamo-raw/
+*.fbx
