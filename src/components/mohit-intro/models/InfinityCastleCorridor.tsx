@@ -2,8 +2,9 @@
 
 import { Edges, useScroll } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { createVolumetricShaftMaterial } from "../../itom-anime/corridor/AnimeEntranceShaders";
 
 function seeded(i: number): number {
   const x = Math.sin(i * 19.13 + 7.41) * 43758.5453;
@@ -182,9 +183,17 @@ const InfinityCastleCorridor = () => {
     };
   }, []);
 
+  const abyssShaftMat = useMemo(
+    () => createVolumetricShaftMaterial({ color: "#FDBA74", opacity: 0.16, additive: true }),
+    []
+  );
+  useEffect(() => () => abyssShaftMat.dispose(), [abyssShaftMat]);
+
   useFrame((state) => {
     const t = state.clock.elapsedTime;
     const shift = data.range(0.48, 0.48);
+    abyssShaftMat.uniforms.uTime.value = t;
+    abyssShaftMat.uniforms.uOpacity.value = 0.1 + shift * 0.22;
 
     tierRefs.current.forEach((tier, idx) => {
       if (!tier) return;
@@ -215,6 +224,14 @@ const InfinityCastleCorridor = () => {
       <pointLight color="#dc2626" intensity={34} distance={16} position={[0, -8.5, 0]} />
       <pointLight color="#f59e0b" intensity={46} distance={16} position={[0, -14.5, 0]} />
       <pointLight color="#fde68a" intensity={42} distance={16} position={[0, -19.0, 0]} />
+
+      {/* Central Volumetric GLSL Light Core piercing vertically through the Infinity Castle */}
+      <mesh position={[0, -9.8, 0]} material={abyssShaftMat}>
+        <planeGeometry args={[2.1, 20.5]} />
+      </mesh>
+      <mesh position={[0, -9.8, 0]} rotation={[0, Math.PI / 2, 0]} material={abyssShaftMat}>
+        <planeGeometry args={[2.1, 20.5]} />
+      </mesh>
 
       {TIER_SPECS.map((tier, tierIdx) => (
         <group
