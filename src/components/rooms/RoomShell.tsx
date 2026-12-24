@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Volume2, VolumeX } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -34,6 +34,17 @@ const ROOM_TITLES: Record<RoomId, string> = {
 export default function RoomShell({ room, children }: RoomShellProps) {
   const { exitRoom, teleportTo, triggerDoorTransition } = useItomScene();
   const reducedMotion = useStoryStore((s) => s.reducedMotion);
+  const soundEnabled = useStoryStore((s) => s.soundEnabled);
+  const toggleSound = useStoryStore((s) => s.toggleSound);
+  const skyMood = useStoryStore((s) => s.skyMood);
+
+  const handleSoundToggle = async () => {
+    const next = !soundEnabled;
+    toggleSound();
+    const { ambientAudio } = await import("@/src/utils/ambientAudio");
+    ambientAudio.setEnabled(next);
+    if (next) ambientAudio.setMood(skyMood);
+  };
 
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const [scrollPct, setScrollPct] = useState(0);
@@ -242,10 +253,28 @@ export default function RoomShell({ room, children }: RoomShellProps) {
           </span>
         </div>
 
-        <div className="flex items-center justify-end">
+        <div className="flex items-center justify-end gap-3">
           <button
             type="button"
-            onClick={() => window.dispatchEvent(new CustomEvent("dv:open-menu"))}
+            onClick={handleSoundToggle}
+            aria-label={soundEnabled ? "Mute Sound Effects" : "Enable Anime Sound Effects"}
+            title={soundEnabled ? "Sound On" : "Enable Anime SFX"}
+            className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border transition ${
+              soundEnabled
+                ? "border-[#D92D43] bg-[#D92D43] text-white"
+                : isProfile
+                  ? "border-[#0D0E12]/25 text-[#0D0E12] hover:border-[#0D0E12]"
+                  : "border-white/30 text-[#FFF1E6] hover:border-white"
+            }`}
+          >
+            {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playClick());
+              window.dispatchEvent(new CustomEvent("dv:open-menu"));
+            }}
             aria-label="Open Navigation Menu"
             className={`cursor-pointer font-sans text-[13px] font-semibold tracking-[0.08em] uppercase transition hover:opacity-65 ${
               isProfile ? "text-[#0A0A0A]" : "text-[#FFF1E6]"

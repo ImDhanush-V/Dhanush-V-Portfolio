@@ -725,6 +725,9 @@ export default function InfiniteAnimeCorridor() {
         ev.preventDefault();
         const raw = ev.deltaMode === 1 ? ev.deltaY * 32 : ev.deltaMode === 2 ? ev.deltaY * 400 : ev.deltaY;
         targetZRef.current = THREE.MathUtils.clamp(targetZRef.current - raw * SCROLL_SPEED, CORRIDOR_END_STOP_Z, CORRIDOR_MAX_Z);
+        if (Math.abs(raw) > 25 && useStoryStore.getState().soundEnabled) {
+          import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playStep());
+        }
       },
       onPress: (self) => {
         const te = self.event as TouchEvent;

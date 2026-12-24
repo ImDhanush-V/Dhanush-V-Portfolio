@@ -44,7 +44,10 @@ function HallwayProgressDots({
           <button
             key={door.id}
             type="button"
-            onClick={() => scrollToDoor(door.id)}
+            onClick={() => {
+              import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playClick());
+              scrollToDoor(door.id);
+            }}
             title={`${door.num} · ${door.label} — ${door.tooltip}`}
             aria-label={`Walk to ${door.label} door`}
             aria-current={isCentered ? "step" : undefined}
@@ -147,15 +150,34 @@ export default function ItomNavigationUI() {
             />
           </button>
 
-          <button
-            type="button"
-            onClick={() => setMenuOpen(true)}
-            aria-label="Open Navigation Menu"
-            className="inline-flex cursor-pointer items-center gap-2 border-2 border-[#0E0F14] bg-[#0E0F14] px-3.5 py-2 font-zen text-[11px] font-bold tracking-[0.16em] text-[#EDE8DF] uppercase shadow-[3px_3px_0_#FF6A2B] transition hover:bg-[#FF6A2B] hover:text-[#0E0F14]"
-          >
-            <Menu className="h-3.5 w-3.5" />
-            <span>MENU</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleSoundToggle}
+              aria-label={soundEnabled ? "Mute Sound Effects" : "Enable Anime Sound Effects"}
+              title={soundEnabled ? "Sound On (click to mute)" : "Enable Anime SFX"}
+              className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center border-2 border-[#0E0F14] transition sm:h-10 sm:w-10 ${
+                soundEnabled
+                  ? "bg-[#D92D43] text-[#FAF8F4] shadow-[3px_3px_0_#0E0F14]"
+                  : "bg-[#FAF8F4] text-[#0E0F14] shadow-[3px_3px_0_#0E0F14] hover:bg-[#0E0F14] hover:text-[#FAF8F4]"
+              }`}
+            >
+              {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playClick());
+                setMenuOpen(true);
+              }}
+              aria-label="Open Navigation Menu"
+              className="inline-flex cursor-pointer items-center gap-2 border-2 border-[#0E0F14] bg-[#0E0F14] px-3.5 py-2 font-zen text-[11px] font-bold tracking-[0.16em] text-[#EDE8DF] uppercase shadow-[3px_3px_0_#FF6A2B] transition hover:bg-[#FF6A2B] hover:text-[#0E0F14]"
+            >
+              <Menu className="h-3.5 w-3.5" />
+              <span>MENU</span>
+            </button>
+          </div>
         </header>
       )}
 

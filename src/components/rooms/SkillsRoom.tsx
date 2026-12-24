@@ -707,10 +707,98 @@ export default function SkillsRoom() {
 
   return (
     <div
-      className="relative h-[calc(100vh-58px)] w-full overflow-hidden bg-[#FAF8F4] text-[#0D0E12]"
+      className="relative flex min-h-[calc(100vh-58px)] w-full flex-col overflow-x-hidden bg-[#FAF8F4] text-[#0D0E12] md:h-[calc(100vh-58px)] md:overflow-hidden"
       style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
     >
-      {/* Full-Viewport 3D Rotating Tower Canvas */}
+      {/* Mobile-First Clean Scrollable Manga Skills Grid (< 768px — zero 3D cylinder overlap!) */}
+      <div className="px-4 pt-5 pb-14 md:hidden">
+        <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-[#E63946] uppercase">
+          03 // THE STUDIO · POWER TOWER
+        </p>
+        <h1 className="font-anton mt-1 text-4xl leading-none text-[#0D0E12] uppercase">
+          Skills &amp; Arsenal
+        </h1>
+        <p className="mt-2 text-xs font-medium text-[#333333]">
+          Tap any skill card to inspect code snippets &amp; live mini demos.
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playClick());
+              setShowListDrawer(true);
+            }}
+            className="inline-flex cursor-pointer items-center gap-1.5 border-2 border-[#0D0E12] bg-white px-3 py-2 font-mono text-[10px] font-bold uppercase shadow-[3px_3px_0_#0D0E12]"
+          >
+            <List className="h-3.5 w-3.5" />
+            <span>Full Skills Sheet</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => triggerDoorTransition("contact", { fromMenu: true })}
+            className="inline-flex cursor-pointer items-center gap-1.5 border-2 border-[#0D0E12] bg-[#0D0E12] px-3 py-2 font-mono text-[10px] font-bold text-white uppercase shadow-[3px_3px_0_#E63946]"
+          >
+            <span>Next: Letter</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {STUDIO_MODULES.map((mod, idx) => (
+            <button
+              key={mod.id}
+              type="button"
+              onClick={() => {
+                import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playImpact());
+                setSelectedMonitor({
+                  ...mod,
+                  instanceIndex: idx,
+                  x: 0,
+                  z: 0,
+                  baseY: 0,
+                  rot: 0,
+                  angle: 0,
+                  width: 1,
+                  height: 1,
+                  depth: 1,
+                });
+              }}
+              className="manga-panel flex cursor-pointer flex-col justify-between bg-white p-4 text-left"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  style={{ backgroundColor: mod.accent }}
+                  className="px-2 py-0.5 font-mono text-[9px] font-bold text-white uppercase"
+                >
+                  RANK {mod.rank}
+                </span>
+                <span className="font-mono text-[9px] font-bold text-[#666666] uppercase">
+                  {mod.category}
+                </span>
+              </div>
+              <h2 className="font-anton mt-2.5 text-xl text-[#0D0E12] uppercase">{mod.title}</h2>
+              <p className="mt-1 text-xs leading-relaxed text-[#222222]">{mod.summary}</p>
+              <p className="mt-2.5 font-mono text-[10px] font-bold text-[#D92D43] uppercase">
+                {mod.metric} →
+              </p>
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-8">
+          <button
+            type="button"
+            onClick={exitRoom}
+            className="cursor-pointer text-xs font-semibold text-[#333333] underline-offset-4 hover:underline"
+          >
+            ← Back to 3D Manga Hallway
+          </button>
+        </div>
+      </div>
+
+      {/* Desktop/Tablet Full-Viewport 3D Rotating Tower Canvas (>= 768px) */}
+      <div className="hidden h-full w-full md:block">
       <Canvas
         dpr={[1, liteMode ? 1.25 : 1.5]}
         camera={{ position: [0, 0, 0], fov: 52 }}
@@ -721,7 +809,10 @@ export default function SkillsRoom() {
         <Suspense fallback={null}>
           <StudioTowerScene
             selectedMonitor={selectedMonitor}
-            onSelectMonitor={setSelectedMonitor}
+            onSelectMonitor={(m) => {
+              import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playImpact());
+              setSelectedMonitor(m);
+            }}
             onTowerReady={() => {}}
           />
         </Suspense>
@@ -760,14 +851,22 @@ export default function SkillsRoom() {
         </button>
       </div>
 
-      {/* Selected Monitor Zoomed Dossier Overlay (Right-hand ITOM Panel) */}
+      {/* Bottom Return Bar */}
+      <div className="pointer-events-auto absolute bottom-4 left-5 z-20 flex items-center gap-4 text-xs font-medium text-[#333333] sm:bottom-6 sm:left-8">
+        <button type="button" onClick={exitRoom} className="cursor-pointer underline-offset-4 hover:text-[#0D0E12] hover:underline">
+          ← Back to 3D Manga Hallway
+        </button>
+      </div>
+      </div>
+
+      {/* Selected Monitor Zoomed Dossier Overlay (Shared Mobile + Desktop) */}
       {selectedMonitor && (
         <div
           role="dialog"
           aria-modal="true"
           className="fixed inset-y-0 right-0 z-40 flex w-full max-w-md items-center p-4 sm:p-8"
         >
-          <div className="w-full border-2 border-[#0D0E12] bg-white p-6 shadow-[10px_10px_0_#0D0E12]">
+          <div className="max-h-[90vh] w-full overflow-y-auto border-2 border-[#0D0E12] bg-white p-6 shadow-[10px_10px_0_#0D0E12]">
             <div className="flex items-center justify-between border-b-2 border-[#0D0E12]/15 pb-3">
               <span
                 style={{ backgroundColor: selectedMonitor.accent }}
@@ -811,7 +910,7 @@ export default function SkillsRoom() {
               onClick={() => setSelectedMonitor(null)}
               className="mt-5 w-full cursor-pointer border-2 border-[#0D0E12] bg-[#0D0E12] py-2.5 font-mono text-xs font-bold tracking-[0.14em] text-white uppercase transition hover:bg-[#E63946]"
             >
-              Return to Studio Tower
+              Return to Skills
             </button>
           </div>
         </div>
@@ -854,13 +953,6 @@ export default function SkillsRoom() {
           </div>
         </div>
       )}
-
-      {/* Bottom Return Bar */}
-      <div className="pointer-events-auto absolute bottom-4 left-5 z-20 flex items-center gap-4 text-xs font-medium text-[#333333] sm:bottom-6 sm:left-8">
-        <button type="button" onClick={exitRoom} className="cursor-pointer underline-offset-4 hover:text-[#0D0E12] hover:underline">
-          ← Back to 3D Manga Hallway
-        </button>
-      </div>
     </div>
   );
 }

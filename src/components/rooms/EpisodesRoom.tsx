@@ -124,6 +124,7 @@ export default function EpisodesRoom() {
   );
 
   const handleMix = () => {
+    import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playPaperFlip());
     setOrderedProjects((prev) => {
       const copy = [...prev];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -369,12 +370,108 @@ export default function EpisodesRoom() {
       style={{ fontFamily: "var(--font-zen), var(--font-manrope), system-ui, sans-serif" }}
     >
       {/* =====================================================================
-          1. PINNED SCROLL-DRIVEN SHOWCASE (600vh track -> 100vh per project)
+          0. CLEAN NON-OVERLAPPING MOBILE & TABLET SHOWCASE (< 1024px)
+      ===================================================================== */}
+      <div className="relative px-4 pt-5 pb-16 sm:px-8 lg:hidden">
+        <div className="flex items-end justify-between gap-4 border-b-[3px] border-[#0D0E12] pb-3">
+          <div>
+            <p className="font-mono text-[10px] font-bold tracking-[0.18em] text-[#D92D43] uppercase">
+              SELECTED PROJECTS · 0{orderedProjects.length}
+            </p>
+            <h1 className="font-anton mt-1 text-4xl leading-none text-[#0D0E12] uppercase">
+              Work
+            </h1>
+          </div>
+          <button
+            type="button"
+            onClick={handleMix}
+            className="inline-flex cursor-pointer items-center gap-1.5 border-2 border-[#0D0E12] bg-[#DCE4CC] px-3.5 py-2 font-mono text-[11px] font-bold uppercase shadow-[3px_3px_0_#0D0E12]"
+          >
+            <RefreshCw className="h-3.5 w-3.5" />
+            <span>Mix</span>
+          </button>
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          {orderedProjects.map((proj) => (
+            <article key={proj.id} className="manga-panel flex flex-col justify-between bg-white p-4">
+              <div>
+                {!proj.privateNote && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playPaperFlip());
+                      openProjectDirect(proj);
+                    }}
+                    className="block w-full cursor-pointer overflow-hidden border-2 border-[#0D0E12]"
+                  >
+                    <img
+                      src={proj.previewImage}
+                      alt={proj.title}
+                      className="aspect-[16/10] w-full object-cover"
+                    />
+                  </button>
+                )}
+                <div className="mt-3 flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] font-bold text-[#D92D43] uppercase">
+                    {proj.num} · {proj.year}
+                  </span>
+                  <span className="border border-[#0D0E12]/30 bg-[#FAF8F4] px-2 py-0.5 font-mono text-[9px] font-bold uppercase">
+                    {proj.privateNote ? "Private Case Study" : "Live"}
+                  </span>
+                </div>
+                <h2 className="font-anton mt-1.5 text-2xl text-[#0D0E12] uppercase">{proj.title}</h2>
+                <p className="mt-1.5 text-[13px] leading-relaxed font-medium text-[#222222]">
+                  {proj.shortDescription}
+                </p>
+              </div>
+
+              <div className="mt-4 flex flex-wrap gap-2 border-t border-[#0D0E12]/15 pt-3">
+                {proj.liveDemoUrl && (
+                  <a
+                    href={proj.liveDemoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 border border-[#0D0E12] bg-[#DCE4CC] px-3 py-1.5 font-mono text-[10px] font-bold uppercase"
+                  >
+                    <ExternalLink className="h-3 w-3" />
+                    <span>Live Site ↗</span>
+                  </a>
+                )}
+                {proj.githubUrl && (
+                  <a
+                    href={proj.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 border border-[#0D0E12] bg-white px-3 py-1.5 font-mono text-[10px] font-bold uppercase"
+                  >
+                    <Github className="h-3 w-3" />
+                    <span>GitHub ↗</span>
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playImpact());
+                    setSelectedId(proj.id);
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-1 border border-[#0D0E12] bg-[#0D0E12] px-3 py-1.5 font-mono text-[10px] font-bold text-white uppercase"
+                >
+                  <span>{proj.privateNote ? "Resume Summary →" : "Details →"}</span>
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {/* =====================================================================
+          1. DESKTOP PINNED SCROLL-DRIVEN SHOWCASE (600vh track -> >= 1024px)
       ===================================================================== */}
       <div
         ref={pinTrackRef}
         style={{ height: `${orderedProjects.length * 62}vh` }}
-        className="relative w-full"
+        className="relative hidden w-full lg:block"
       >
         <section className="sticky top-0 flex h-[calc(100vh-58px)] w-full flex-col justify-between overflow-hidden px-5 pt-4 pb-6 sm:px-9">
           <div aria-hidden="true" className="manga-speedlines pointer-events-none absolute inset-0 opacity-45" />

@@ -210,6 +210,10 @@ export default function EntranceSanctuary() {
     animatingRef.current = true;
     setAnimating(true);
     document.body.style.cursor = "auto";
+    import("@/src/utils/ambientAudio").then(({ ambientAudio }) => {
+      ambientAudio.playDoorOpen();
+      window.setTimeout(() => ambientAudio.playWhoosh(), 240);
+    });
     const persp = camera as THREE.PerspectiveCamera;
 
     if (reducedMotion) {
@@ -389,6 +393,7 @@ export default function EntranceSanctuary() {
     onPointerOver: (e: { stopPropagation: () => void }) => {
       e.stopPropagation();
       setHovered(true);
+      import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playHover());
       if (!animating) document.body.style.cursor = "pointer";
     },
     onPointerOut: () => {

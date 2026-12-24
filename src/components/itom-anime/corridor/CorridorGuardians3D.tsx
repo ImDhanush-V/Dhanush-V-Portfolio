@@ -244,6 +244,7 @@ function InspectableGalleryWork({
           if (currentRoom !== null || doorTransition !== null) return;
           e.stopPropagation();
           setHasBeenClicked(true);
+          import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playImpact());
           if (isInspected) {
             setInspectedArtwork(null);
           } else {
@@ -264,6 +265,7 @@ function InspectableGalleryWork({
           if (currentRoom !== null || doorTransition !== null) return;
           e.stopPropagation();
           setHovered(true);
+          import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playHover());
           document.body.style.cursor = "pointer";
         }}
         onPointerOut={() => {

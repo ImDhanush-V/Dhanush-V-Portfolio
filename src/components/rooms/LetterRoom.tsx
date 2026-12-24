@@ -200,16 +200,19 @@ export default function LetterRoom() {
         <div className="mt-8 flex flex-col gap-3 border-y border-[#2A1B3D]/15 py-6 sm:flex-row sm:items-center sm:justify-between">
           <a
             href={`mailto:${PROFILE.email}`}
-            className="font-anton inline-flex items-center gap-2.5 text-2xl tracking-[0.02em] text-[#2A1B3D] underline decoration-[#F2A7BE] decoration-4 underline-offset-4 hover:text-[#D7263D] sm:text-3xl"
+            className="font-anton inline-flex min-w-0 items-center gap-2 text-[clamp(1.02rem,4.3vw,1.9rem)] tracking-[0.015em] text-[#2A1B3D] underline decoration-[#F2A7BE] decoration-4 underline-offset-4 hover:text-[#D7263D]"
           >
-            <Mail className="h-6 w-6 shrink-0" />
-            <span className="break-all">{PROFILE.email}</span>
+            <Mail className="h-5 w-5 shrink-0 sm:h-6 sm:w-6" />
+            <span className="break-words">{PROFILE.email}</span>
           </a>
 
           <button
             type="button"
-            onClick={handleCopyEmail}
-            className="inline-flex shrink-0 cursor-pointer items-center gap-2 border-2 border-[#2A1B3D] bg-[#2A1B3D] px-4 py-2 font-zen text-xs font-bold tracking-[0.14em] text-[#FFF1E6] uppercase transition hover:bg-[#F2A7BE] hover:text-[#2A1B3D]"
+            onClick={() => {
+              import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playSpark());
+              void handleCopyEmail();
+            }}
+            className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 border-2 border-[#2A1B3D] bg-[#2A1B3D] px-4 py-2 font-zen text-xs font-bold tracking-[0.14em] text-[#FFF1E6] uppercase transition hover:bg-[#F2A7BE] hover:text-[#2A1B3D]"
           >
             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             <span>{copied ? "Copied" : "Copy Email"}</span>

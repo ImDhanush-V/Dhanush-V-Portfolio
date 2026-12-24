@@ -234,6 +234,7 @@ export default function AboutSkyPrologue({ onSkipToClosing }: { onSkipToClosing:
             sp.got = true;
             g.score += 50;
             setScore(g.score);
+            import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playSpark());
           }
         });
 
@@ -246,6 +247,7 @@ export default function AboutSkyPrologue({ onSkipToClosing }: { onSkipToClosing:
             if (inGap) {
               g.score += 150;
               setScore(g.score);
+              import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playImpact());
             } else {
               g.shake = 5;
             }

@@ -166,6 +166,8 @@ export default function ProfileRoom() {
   const [activeBeatIdx, setActiveBeatIdx] = useState(0);
   const [impactFlash, setImpactFlash] = useState(false);
   const [stage2Width, setStage2Width] = useState(1280);
+  const [bioFlipped, setBioFlipped] = useState(false);
+  const [disciplineFlipped, setDisciplineFlipped] = useState(false);
 
   const rootRef = useRef<HTMLDivElement | null>(null);
   const heroTitleRef = useRef<HTMLHeadingElement | null>(null);
@@ -459,6 +461,7 @@ export default function ProfileRoom() {
   const switchMode = useCallback(
     (next: CollageMode) => {
       if (next === collageMode) return;
+      import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playImpact());
       const targets = CHAOS_OBJECTS.map((o) => itemRefs.current[o.id]).filter(Boolean) as HTMLElement[];
       if (!reducedMotion && targets.length) {
         flipStateRef.current = Flip.getState(targets, { props: "transform" });
@@ -734,23 +737,23 @@ export default function ProfileRoom() {
         </div>
 
         {/* Massive Width-Filling Heavy Condensed Manga Name */}
-        <div className="relative z-10 overflow-hidden py-2">
+        <div className="relative z-10 overflow-visible pt-7 pb-2 sm:overflow-hidden sm:py-2">
           <div
             ref={heroSfxRef}
             aria-hidden="true"
-            className="manga-sfx pointer-events-none absolute top-1 right-2 z-20 -rotate-6 text-4xl sm:right-6 sm:text-6xl"
+            className="manga-sfx pointer-events-none absolute top-0 right-1 z-20 -rotate-6 text-2xl sm:top-1 sm:right-6 sm:text-6xl"
           >
             ドン!!
           </div>
           <h1
             ref={heroTitleRef}
-            className="font-anton w-full text-center text-[clamp(3.8rem,15.2vw,14rem)] leading-[0.88] tracking-[-0.015em] whitespace-nowrap text-[#0D0E12] uppercase select-none"
+            className="font-anton w-full text-center text-[clamp(3.3rem,14.8vw,14rem)] leading-[0.88] tracking-[-0.015em] whitespace-nowrap text-[#0D0E12] uppercase select-none"
           >
             {HERO_DATA.displayName}
           </h1>
         </div>
 
-        {/* Simple Straightforward Bio Paragraph — Hover Around the Paragraph for the Funny Manga Version */}
+        {/* Simple Straightforward Bio Paragraph — Hover (Desktop) or Tap (Mobile) for Funny Version */}
         <div className="relative z-10 mt-6 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
           <div className="manga-panel flex flex-col justify-center px-5 py-4 lg:col-span-3">
             <p className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#D92D43] uppercase">
@@ -760,25 +763,39 @@ export default function ProfileRoom() {
           </div>
 
           <div
+            role="button"
+            tabIndex={0}
             data-manga-pop
             data-cursor="look"
-            className="manga-panel group relative flex min-h-[128px] cursor-pointer items-center overflow-hidden p-5 sm:p-6 lg:col-span-9"
+            onClick={() => {
+              import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playPaperFlip());
+              setBioFlipped((v) => !v);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setBioFlipped((v) => !v);
+              }
+            }}
+            onMouseEnter={() => import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playHover())}
+            className="manga-panel group relative flex min-h-[128px] cursor-pointer flex-col justify-center overflow-hidden p-5 sm:p-6 lg:col-span-9"
           >
-            <div className="w-full pr-0 transition-opacity duration-200 group-hover:opacity-0 sm:pr-28">
+            <div className={`w-full pr-0 transition-opacity duration-200 sm:pr-28 ${bioFlipped ? "opacity-0" : "group-hover:opacity-0"}`}>
               <p className="text-[15px] leading-[1.62] font-semibold text-[#0D0E12] sm:text-[16.5px]">
                 {HERO_DATA.bioParagraph}
               </p>
             </div>
-            <span className="absolute right-3 bottom-2.5 border border-[#0D0E12] bg-[#FAF8F4] px-2 py-0.5 font-mono text-[9px] font-bold tracking-wider text-[#0D0E12] uppercase transition-opacity duration-200 group-hover:opacity-0">
-              Hover · Funny Side
+            <span className={`mt-3 inline-flex self-end border border-[#0D0E12] bg-[#FAF8F4] px-2 py-0.5 font-mono text-[9px] font-bold tracking-wider text-[#0D0E12] uppercase transition-opacity duration-200 sm:mt-0 sm:absolute sm:right-3 sm:bottom-2.5 ${bioFlipped ? "opacity-0" : "group-hover:opacity-0"}`}>
+              <span className="sm:hidden">Tap · Funny Side</span>
+              <span className="hidden sm:inline">Hover · Funny Side</span>
             </span>
 
-            {/* Funny Manga Reveal On Paragraph Hover */}
-            <div className="pointer-events-none absolute inset-0 flex flex-col justify-center bg-[#0D0E12] px-5 py-4 text-[#FAF8F4] opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:px-6">
+            {/* Funny Manga Reveal On Paragraph Hover or Mobile Tap */}
+            <div className={`pointer-events-none absolute inset-0 flex flex-col justify-center bg-[#0D0E12] px-5 py-4 text-[#FAF8F4] transition-opacity duration-200 sm:px-6 ${bioFlipped ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}>
               <p className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#E8B04A] uppercase">
                 {HERO_DATA.hoverFunnyTitle}
               </p>
-              <p className="mt-1.5 text-[15px] leading-[1.58] font-semibold text-white sm:text-[16px]">
+              <p className="mt-1.5 text-[14.5px] leading-[1.56] font-semibold text-white sm:text-[16px]">
                 {HERO_DATA.hoverFunnyText}
               </p>
             </div>
@@ -931,7 +948,7 @@ export default function ProfileRoom() {
             <span className="manga-sfx hidden text-3xl sm:inline-block">ZUUN!</span>
             <h2
               ref={stage3HeadingRef}
-              className="font-anton text-right text-[clamp(2.5rem,6.4vw,5.4rem)] leading-[0.94] tracking-[0.01em] text-[#0D0E12] uppercase"
+              className="font-anton text-[clamp(2rem,9.2vw,5.4rem)] leading-[0.94] tracking-[0.01em] text-[#0D0E12] uppercase sm:text-right"
             >
               What I Actually Do
             </h2>
@@ -1096,13 +1113,26 @@ export default function ProfileRoom() {
           </div>
         </div>
 
-        {/* Dedicated Personal Paragraph Directly Below Off The Screen — With Funny Hover */}
+        {/* Dedicated Personal Paragraph Directly Below Off The Screen — Hover (Desktop) or Tap (Mobile) */}
         <div
+          role="button"
+          tabIndex={0}
           data-manga-pop
           data-cursor="look"
+          onClick={() => {
+            import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playPaperFlip());
+            setDisciplineFlipped((v) => !v);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setDisciplineFlipped((v) => !v);
+            }
+          }}
+          onMouseEnter={() => import("@/src/utils/ambientAudio").then(({ ambientAudio }) => ambientAudio.playHover())}
           className="manga-panel group relative mt-14 grid min-h-[140px] cursor-pointer grid-cols-1 items-center gap-6 overflow-hidden bg-white p-6 sm:p-8 lg:grid-cols-12"
         >
-          <div className="transition-opacity duration-200 group-hover:opacity-0 lg:col-span-3">
+          <div className={`transition-opacity duration-200 lg:col-span-3 ${disciplineFlipped ? "opacity-0" : "group-hover:opacity-0"}`}>
             <p className="font-mono text-[10px] font-bold tracking-[0.18em] text-[#D92D43] uppercase">
               OFF THE CLOCK
             </p>
@@ -1110,7 +1140,7 @@ export default function ProfileRoom() {
               Same Discipline, Different Arena
             </h3>
           </div>
-          <div className="transition-opacity duration-200 group-hover:opacity-0 lg:col-span-9">
+          <div className={`transition-opacity duration-200 lg:col-span-9 ${disciplineFlipped ? "opacity-0" : "group-hover:opacity-0"}`}>
             <p className="pr-0 text-[14.5px] leading-[1.68] font-semibold text-[#222222] sm:pr-28 sm:text-[15.5px]">
               Whether it&apos;s hitting progressive overload at the gym, running point on the basketball court,
               exploring sharp game mechanics, sketching out creative ideas, or testing new technology stacks after
@@ -1118,17 +1148,18 @@ export default function ProfileRoom() {
               good training — show up consistently, respect the fundamentals, and keep raising the standard one rep
               at a time.
             </p>
+            <span className="mt-3 inline-flex border border-[#0D0E12] bg-[#FAF8F4] px-2 py-0.5 font-mono text-[9px] font-bold tracking-wider text-[#0D0E12] uppercase sm:mt-0 sm:absolute sm:right-3 sm:bottom-2.5">
+              <span className="sm:hidden">Tap · Funny Side</span>
+              <span className="hidden sm:inline">Hover · Funny Side</span>
+            </span>
           </div>
-          <span className="absolute right-3 bottom-2.5 border border-[#0D0E12] bg-[#FAF8F4] px-2 py-0.5 font-mono text-[9px] font-bold tracking-wider text-[#0D0E12] uppercase transition-opacity duration-200 group-hover:opacity-0">
-            Hover · Funny Side
-          </span>
 
-          {/* Funny Hover Reveal */}
-          <div className="pointer-events-none absolute inset-0 flex flex-col justify-center bg-[#0D0E12] px-6 py-5 text-[#FAF8F4] opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:px-8">
+          {/* Funny Hover / Tap Reveal */}
+          <div className={`pointer-events-none absolute inset-0 flex flex-col justify-center bg-[#0D0E12] px-6 py-5 text-[#FAF8F4] transition-opacity duration-200 sm:px-8 ${disciplineFlipped ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}>
             <p className="font-mono text-[10px] font-bold tracking-[0.18em] text-[#E8B04A] uppercase">
               Real Talk
             </p>
-            <p className="mt-1.5 text-[15px] leading-[1.6] font-semibold text-white sm:text-[16px]">
+            <p className="mt-1.5 text-[14.5px] leading-[1.6] font-semibold text-white sm:text-[16px]">
               I lift heavy weights so I don&apos;t throw my laptop out the window during debugging. Basketball teaches
               teamwork; losing at ranked games teaches patience. Send iced coffee.
             </p>
